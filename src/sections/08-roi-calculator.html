@@ -1,62 +1,63 @@
-<!-- 7 ROI CALCULATOR -->
+<!-- 8 ROI CALCULATOR -->
 <section id="roi" class="sec">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
+<div class="wrap stack" style="gap: 48px">
+<div class="shead">
 <span class="kicker">ROI calculator</span>
 <h2 class="h2">Run the numbers <span class="em">on your own AWS.</span></h2>
 <p class="lead">Enter your team and spend, set the improvement you expect, then prove it on your real accounts with the Free plan.</p>
 </div>
-<div class="card calc" style="overflow: hidden; border-radius: 24px">
-<div style="padding: 36px; display: flex; flex-direction: column; gap: 24px; border-right: 1px solid var(--border)">
-<span class="kicker">Your team and spend</span>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; gap: 10px"><label for="i-spend" style="font-weight: 600">Monthly AWS spend</label><span class="mono" style="font-weight: 600; color: #ff8c5a"><span data-c="spendFmt"></span></span></div>
+<div class="card calc">
+<div class="calc-in">
+<span class="label">Your team and spend</span>
+<div class="field">
+<div class="field-top"><label for="i-spend">Monthly AWS spend</label><span class="val"><span data-c="spendFmt"></span></span></div>
 <input id="i-spend" type="range" min="500" max="500000" step="500" value="5000" data-in="spend">
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; gap: 10px"><label for="i-eng" style="font-weight: 600">SRE / DevOps engineers</label><span class="mono" style="font-weight: 600; color: #ff8c5a"><span data-c="engineers"></span></span></div>
+<div class="field">
+<div class="field-top"><label for="i-eng">SRE / DevOps engineers</label><span class="val"><span data-c="engineers"></span></span></div>
 <input id="i-eng" type="range" min="1" max="30" step="1" value="4" data-in="engineers">
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; gap: 10px"><label for="i-rate" style="font-weight: 600">Loaded cost per engineer hour</label><span class="mono" style="font-weight: 600; color: #ff8c5a"><span data-c="rateFmt"></span></span></div>
+<div class="field">
+<div class="field-top"><label for="i-rate">Loaded cost per engineer hour</label><span class="val"><span data-c="rateFmt"></span></span></div>
 <input id="i-rate" type="range" min="10" max="200" step="5" value="60" data-in="rate">
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; gap: 10px"><label for="i-hrs" style="font-weight: 600">Hours per engineer per week on alarms and RCA</label><span class="mono" style="font-weight: 600; color: #ff8c5a"><span data-c="hours"></span> h</span></div>
+<div class="field">
+<div class="field-top"><label for="i-hrs">Hours per engineer per week on alarms and RCA</label><span class="val"><span data-c="hours"></span> h</span></div>
 <input id="i-hrs" type="range" min="1" max="30" step="1" value="8" data-in="hours">
 </div>
-<div style="height: 1px; background: var(--border)"></div>
-<span class="kicker">Your assumptions</span>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; gap: 10px"><label for="i-tri" style="font-weight: 600">Triage and RCA time you expect to save</label><span class="mono" style="font-weight: 600; color: var(--blue)"><span data-c="triage"></span>%</span></div>
+<div class="divider"></div>
+<span class="label">Your assumptions</span>
+<div class="field">
+<div class="field-top"><label for="i-tri">Triage and RCA time you expect to save</label><span class="val blue"><span data-c="triage"></span>%</span></div>
 <input id="i-tri" type="range" min="0" max="80" step="5" value="25" data-in="triage">
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; gap: 10px"><label for="i-waste" style="font-weight: 600">Share of AWS spend you expect is waste</label><span class="mono" style="font-weight: 600; color: var(--blue)"><span data-c="waste"></span>%</span></div>
+<div class="field">
+<div class="field-top"><label for="i-waste">Share of AWS spend you expect is waste</label><span class="val blue"><span data-c="waste"></span>%</span></div>
 <input id="i-waste" type="range" min="0" max="40" step="1" value="8" data-in="waste">
 </div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<label for="i-price" style="font-weight: 600">Meyi Connect plan price per month (USD)</label>
+<div class="field">
+<label for="i-price">Meyi Connect plan price per month (USD)</label>
 <input id="i-price" class="num" type="number" min="0" step="1" value="99" data-in="price">
-<span style="font-size: 13px; color: var(--dim)">Free $0 · Basic $29 · Pro $99 · Advanced custom. See <a href="#pricing">pricing</a>.</span>
+<span class="tiny">Free $0 · Basic $29 · Pro $99 · Advanced custom. See <a href="#pricing">pricing</a>.</span>
 </div>
 </div>
-<div style="padding: 36px; display: flex; flex-direction: column; gap: 22px; background: var(--card2)">
-<span class="kicker">Your estimated return</span>
+<div class="calc-out">
+<div class="aurora" aria-hidden="true" style="opacity: .5"><span class="a2" style="top: -30%; right: -30%"></span></div>
+<span class="label">Your estimated return</span>
 <div>
 <div style="color: var(--muted)">Value per year</div>
-<div class="big" style="font-size: 68px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.05"><span class="em"><span data-c="annualFmt"></span></span></div>
-<div class="mono" style="font-size: 13px; color: var(--dim); margin-top: 4px"><span data-c="monthlyFmt"></span> per month</div>
+<div class="annual"><span class="em"><span data-c="annualFmt"></span></span></div>
+<div class="mono tiny" style="margin-top: 4px; font-size: 13px"><span data-c="monthlyFmt"></span> per month</div>
 </div>
-<div style="display: flex; flex-direction: column">
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border)"><span>SRE hours back</span><span class="mono" style="font-weight: 600"><span data-c="hoursFmt"></span> h / mo</span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border)"><span>Engineering cost recovered</span><span class="mono" style="font-weight: 600"><span data-c="engFmt"></span> / mo</span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border)"><span>AWS waste removed</span><span class="mono" style="font-weight: 600"><span data-c="awsFmt"></span> / mo</span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border)"><span>ROI multiple</span><span class="mono" style="font-weight: 700; color: #ff8c5a"><span data-c="roiText"></span></span></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0"><span>Payback period</span><span class="mono" style="font-weight: 700; color: #ff8c5a"><span data-c="paybackText"></span></span></div>
+<div class="rows">
+<div class="rowkv"><span>SRE hours back</span><span class="mono"><span data-c="hoursFmt"></span> h / mo</span></div>
+<div class="rowkv"><span>Engineering cost recovered</span><span class="mono"><span data-c="engFmt"></span> / mo</span></div>
+<div class="rowkv"><span>AWS waste removed</span><span class="mono"><span data-c="awsFmt"></span> / mo</span></div>
+<div class="rowkv"><span>ROI multiple</span><span class="mono hot"><span data-c="roiText"></span></span></div>
+<div class="rowkv"><span>Payback period</span><span class="mono hot"><span data-c="paybackText"></span></span></div>
 </div>
-<a class="btn-p" href="https://aws.amazon.com/marketplace/pp/prodview-aeiquapqapwx2" target="_blank" rel="noopener" style="color: #ffffff">Prove it for free</a>
-<p style="margin: 0; font-size: 12px; color: var(--dim); line-height: 1.5">Estimate only, built from your inputs. Hours back = engineers × weekly hours × 4.33 × time saved. AWS waste removed = monthly spend × waste share.</p>
+<a class="btn-p" href="https://aws.amazon.com/marketplace/pp/prodview-aeiquapqapwx2" target="_blank" rel="noopener">Prove it for free</a>
+<p class="tiny" style="margin: 0; line-height: 1.5">Estimate only, built from your inputs. Hours back = engineers × weekly hours × 4.33 × time saved. AWS waste removed = monthly spend × waste share.</p>
 </div>
 </div>
 </div>

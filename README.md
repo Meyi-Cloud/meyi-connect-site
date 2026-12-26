@@ -19,8 +19,9 @@ Node 18 or newer. No packages to install.
 | `src/sections/NN-*.html` | One file per page section, in display order (nav, hero, pricing, FAQ, footer and so on) |
 | `src/content/use-cases.json` | Text and mock-screen data for the use-case tabs |
 | `src/styles.css` | All styles, including the mobile breakpoints and motion |
-| `src/main.js` | Use-case tabs, ROI calculator, mobile menu, scroll animations |
+| `src/main.js` | Use-case tabs, ROI calculator, mobile menu, demo tabs and video player, scroll animations |
 | `build.mjs` | Merges everything above into `index.html` |
+| `assets/meyi-connect-product-tour.mp4` | The 1-minute product tour shown in the demo section. Replace this file to update the video, and regenerate `assets/meyi-connect-product-tour-poster.webp` from its first scene |
 
 How `build.mjs` merges the files, with paths relative to `src/`:
 

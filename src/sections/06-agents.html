@@ -1,43 +1,60 @@
-<!-- 5 AGENTS -->
-<section id="agents" class="sec">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<!-- 6 AGENTS -->
+<section id="agents" class="sec" style="padding-top: 56px">
+<div class="wrap stack" style="gap: 48px">
+<div class="shead-row">
+<div class="shead">
 <span class="kicker">AI agents</span>
 <h2 class="h2">Three AI agents. <span class="em">One always-on operations team.</span></h2>
 </div>
-<a class="tl" href="#usecases">See them at work →</a>
+<a class="arrow-link" href="#usecases">See them at work <span aria-hidden="true">→</span></a>
 </div>
 <div class="g3">
-<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span class="mono" style="font-size: 13px; color: #a48bff">rca-agent</span>
-<span style="font-size: 40px; font-weight: 800; letter-spacing: -0.035em; line-height: 1">30 min</span>
-<span style="font-size: 14px; color: var(--dim); margin-top: -8px">faster resolution</span>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700">RCA Agent</h3>
-<p style="margin: 0; color: var(--muted); font-size: 15px">Investigates an incident across CloudWatch Logs, agent configuration and your resource topology, then writes a structured root cause analysis.</p>
-</div>
-<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span class="mono" style="font-size: 13px; color: #ff8c5a">cost-agent</span>
-<span style="font-size: 40px; font-weight: 800; letter-spacing: -0.035em; line-height: 1">10–80%</span>
-<span style="font-size: 14px; color: var(--dim); margin-top: -8px">AWS savings</span>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700">Cost Analysis Agent</h3>
-<p style="margin: 0; color: var(--muted); font-size: 15px">Service-by-service analysers for EC2, RDS, S3 and more read your hourly CUR 2.0 data and write a FinOps report with savings opportunities, on a schedule you set.</p>
-</div>
-<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span class="mono" style="font-size: 13px; color: #f5c451">diagram-agent</span>
-<span style="font-size: 40px; font-weight: 800; letter-spacing: -0.035em; line-height: 1">draw.io</span>
-<span style="font-size: 14px; color: var(--dim); margin-top: -8px">SVG · PNG · JPEG export</span>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700">Architecture Diagram Agent</h3>
-<p style="margin: 0; color: var(--muted); font-size: 15px">Draws AWS architecture diagrams from the topology it discovers in your accounts, so your documentation matches what is actually running.</p>
+<div class="card lift pad agent">
+<div class="agent-art" aria-hidden="true">
+<div class="art-log">
+<div>› logs insights · 3 log groups</div>
+<div>› topology · alb → ecs → rds</div>
+<div>› change · deploy 14:05</div>
+<div class="hl">✓ likely root cause found</div>
 </div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<span class="kicker">On one platform</span>
+<span class="mono c-violet" style="font-size: 13px">rca-agent</span>
+<span class="stat">30 min</span>
+<span class="stat-sub">faster resolution</span>
+<h3 class="h3">RCA Agent</h3>
+<p class="body">Investigates an incident across CloudWatch Logs, agent configuration and your resource topology, then writes a structured root cause analysis.</p>
+</div>
+<div class="card lift pad agent">
+<div class="agent-art" aria-hidden="true">
+<div class="art-bars"><i style="height: 92%"></i><i style="height: 80%"></i><i style="height: 86%"></i><i class="save" style="height: 58%"></i><i class="save" style="height: 50%"></i><i class="save" style="height: 44%"></i></div>
+</div>
+<span class="mono c-orange" style="font-size: 13px">cost-agent</span>
+<span class="stat">10–80%</span>
+<span class="stat-sub">AWS savings</span>
+<h3 class="h3">Cost Analysis Agent</h3>
+<p class="body">Service-by-service analysers for EC2, RDS, S3 and more read your hourly CUR 2.0 data and write a FinOps report with savings opportunities, on a schedule you set.</p>
+</div>
+<div class="card lift pad agent">
+<div class="agent-art" aria-hidden="true">
+<svg class="art-graph" viewBox="0 0 260 110">
+<line class="e" x1="70" y1="30" x2="100" y2="55"></line><line class="e" x1="70" y1="80" x2="100" y2="55"></line><line class="e" x1="160" y1="55" x2="190" y2="30"></line><line class="e" x1="160" y1="55" x2="190" y2="80"></line>
+<rect class="n" x="6" y="16" width="64" height="28" rx="8"></rect><rect class="n" x="6" y="66" width="64" height="28" rx="8"></rect><rect class="n" x="100" y="41" width="60" height="28" rx="8" style="stroke: var(--warn)"></rect><rect class="n" x="190" y="16" width="64" height="28" rx="8"></rect><rect class="n" x="190" y="66" width="64" height="28" rx="8"></rect>
+</svg>
+</div>
+<span class="mono c-warn" style="font-size: 13px">diagram-agent</span>
+<span class="stat">draw.io</span>
+<span class="stat-sub">SVG · PNG · JPEG export</span>
+<h3 class="h3">Architecture Diagram Agent</h3>
+<p class="body">Draws AWS architecture diagrams from the topology it discovers in your accounts, so your documentation matches what is actually running.</p>
+</div>
+</div>
+<div class="stack" style="gap: 18px">
+<span class="label">On one platform</span>
 <div class="g4">
-<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: #6f97ff">INCIDENTS</span><h3 style="margin: 0; font-size: 18px; font-weight: 700">One incident queue</h3><p style="margin: 0; color: var(--muted); font-size: 14px">Operations, security and cost incidents with P1–P4 priority, assignment, SLA policies, runbooks and workflows.</p></div>
-<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: #34d399">SECURITY</span><h3 style="margin: 0; font-size: 18px; font-weight: 700">Security posture</h3><p style="margin: 0; color: var(--muted); font-size: 14px">Scheduled scans against CIS, AWS Foundational Security Best Practices, SOC 2, PCI DSS, HIPAA, ISO 27001 and more.</p></div>
-<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: #ff8c5a">COST</span><h3 style="margin: 0; font-size: 18px; font-weight: 700">Cost visibility</h3><p style="margin: 0; color: var(--muted); font-size: 14px">Spend by service, account, region, resource and tag, period comparisons, EC2 rightsizing and Excel or PDF reports.</p></div>
-<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: #a48bff">UPTIME</span><h3 style="margin: 0; font-size: 18px; font-weight: 700">Uptime monitoring</h3><p style="margin: 0; color: var(--muted); font-size: 14px">HTTP(S), TCP, DNS, ping, keyword and JSON checks that open incidents, with optional root cause analysis.</p></div>
+<div class="card lift pad mod"><span class="ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></span><span class="mono c-blue" style="font-size: 12px">INCIDENTS</span><h3 class="h3" style="font-size: 18px">One incident queue</h3><p class="body" style="font-size: 14px">Operations, security and cost incidents with P1–P4 priority, assignment, SLA policies, runbooks and workflows.</p></div>
+<div class="card lift pad mod"><span class="ico ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></span><span class="mono c-ok" style="font-size: 12px">SECURITY</span><h3 class="h3" style="font-size: 18px">Security posture</h3><p class="body" style="font-size: 14px">Scheduled scans against CIS, AWS Foundational Security Best Practices, SOC 2, PCI DSS, HIPAA, ISO 27001 and more.</p></div>
+<div class="card lift pad mod"><span class="ico orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 6-6"></path></svg></span><span class="mono c-orange" style="font-size: 12px">COST</span><h3 class="h3" style="font-size: 18px">Cost visibility</h3><p class="body" style="font-size: 14px">Spend by service, account, region, resource and tag, period comparisons, EC2 rightsizing and Excel or PDF reports.</p></div>
+<div class="card lift pad mod"><span class="ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span><span class="mono c-violet" style="font-size: 12px">UPTIME</span><h3 class="h3" style="font-size: 18px">Uptime monitoring</h3><p class="body" style="font-size: 14px">HTTP(S), TCP, DNS, ping, keyword and JSON checks that open incidents, with optional root cause analysis.</p></div>
 </div>
 </div>
 </div>

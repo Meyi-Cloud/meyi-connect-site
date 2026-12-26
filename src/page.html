@@ -13,17 +13,28 @@
 <meta property="og:description" content="Fewer alarms, faster root cause, continuous security posture and AI cost analysis for AWS. Read-only, one CloudFormation stack.">
 <meta property="og:image" content="https://meyi.ai/assets/og-banner.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#05070d">
+<script>
+/* Theme before first paint: the visitor's saved choice, else the system setting. */
+(function(){var t=null;try{t=localStorage.getItem('meyi-theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 /* @include styles.css */
 </style>
 </head>
 <body>
-<div class="mc" style="font-family: Gordita, Inter, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; width: 100%; overflow: hidden">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="mc">
 
 <!-- @include sections/01-nav.html -->
+
+<main id="main">
 
 <!-- @include sections/02-hero.html -->
 
@@ -49,7 +60,20 @@
 
 <!-- @include sections/13-final-cta.html -->
 
+</main>
+
 <!-- @include sections/14-footer.html -->
+
+<!-- Back to top: appears after the first screen; the ring fills as you read -->
+<button type="button" class="to-top" data-to-top aria-label="Back to top" tabindex="-1">
+<svg class="tt-ring" viewBox="0 0 60 60" aria-hidden="true">
+<defs><linearGradient id="tt-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f72ff"></stop><stop offset=".55" stop-color="#b48cff"></stop><stop offset="1" stop-color="#ff6b35"></stop></linearGradient></defs>
+<circle class="tt-track" cx="30" cy="30" r="26"></circle>
+<circle class="tt-prog" cx="30" cy="30" r="26" pathLength="100"></circle>
+</svg>
+<span class="tt-core" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></span>
+<span class="tt-tip" aria-hidden="true">Back to top <span class="tt-pct mono">0%</span></span>
+</button>
 
 </div>
 

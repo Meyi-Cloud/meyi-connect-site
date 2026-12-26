@@ -1,14 +1,38 @@
 <!-- 3 DEMO ANIMATION -->
-<section id="demo" class="sec" style="border-top: 1px solid var(--border); padding-top: 96px">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
+<section id="demo" class="sec" style="padding-top: 72px">
+<div class="wrap stack" style="gap: 48px">
+<div class="shead center">
 <span class="kicker">See it work</span>
 <h2 class="h2">From alarm storm to root cause. <span class="em">In one queue.</span></h2>
-<p class="lead">Watch one incident go from a flood of alarms to a likely root cause, a fix and an alert to your on-call team. Security and cost findings arrive in the same queue.</p>
+<p class="lead">Take the one-minute product tour, or step through one incident yourself: from a flood of alarms to a likely root cause, a fix and an alert to your on-call team. Security and cost findings arrive in the same queue.</p>
+<div class="media-switch" role="tablist" aria-label="Choose a demo">
+<button type="button" role="tab" id="tab-tour" aria-controls="panel-tour" aria-selected="true" data-media="tour"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"></path></svg>Product tour <span class="mono" style="font-size: 12px; color: var(--dim)">1:00</span></button>
+<button type="button" role="tab" id="tab-walk" aria-controls="panel-walk" aria-selected="false" tabindex="-1" data-media="walk"><span class="hide-m">Interactive walkthrough</span><span class="show-m">Walkthrough</span></button>
+</div>
 </div>
 
+<div id="panel-tour" role="tabpanel" aria-labelledby="tab-tour" class="media-panel">
+<div class="vid" data-vid>
+<div class="glow-under" aria-hidden="true"></div>
+<div class="demo-win beam">
+<div class="demo-clip vid-clip">
+<video controls preload="none" playsinline width="1920" height="1080" poster="assets/meyi-connect-product-tour-poster.webp" aria-label="Meyi Connect product tour, one minute, with on-screen captions">
+<source src="assets/meyi-connect-product-tour.mp4" type="video/mp4">
+<a href="assets/meyi-connect-product-tour.mp4">Download the Meyi Connect product tour (MP4)</a>
+</video>
+<button type="button" class="vid-play" data-vid-play hidden><span class="vid-ring"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"></path></svg></span><span class="vid-cta">Watch the 1-minute tour</span></button>
+</div>
+</div>
+</div>
+<p class="mono" style="position: relative; margin: 16px 0 0; font-size: 11px; color: var(--dim); text-align: center">Captions are on screen, so it works with the sound off.</p>
+</div>
+
+<div id="panel-walk" role="tabpanel" aria-labelledby="tab-walk" class="media-panel" hidden>
+
 <div class="demo" data-demo>
-<div class="demo-win">
+<div class="glow-under" aria-hidden="true"></div>
+<div class="demo-win beam">
+<div class="demo-clip">
 <div class="demo-bar">
 <span class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></span>
 <span class="mono demo-path" style="font-size: 12px; color: var(--dim)">app.meyi.ai / <span data-demo-path>incidents</span></span>
@@ -142,7 +166,9 @@
 <button type="button" class="dstep" role="tab"><span class="bar"><i></i></span>Security &amp; cost</button>
 </div>
 </div>
-<p class="mono" style="margin: 14px 0 0; font-size: 11px; color: var(--dim)">Illustrative walkthrough with sample data.</p>
+</div>
+<p class="mono" style="position: relative; margin: 16px 0 0; font-size: 11px; color: var(--dim); text-align: center">Illustrative walkthrough with sample data.</p>
+</div>
 </div>
 </div>
 </section>

@@ -1,37 +1,35 @@
-<!-- 6 USE CASES (TABS) -->
-<section id="usecases" data-uc class="sec" style="background: var(--bg2); border-top: 1px solid var(--border)">
-<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
+<!-- 7 USE CASES (TABS) -->
+<section id="usecases" data-uc class="sec alt">
+<div class="wrap stack" style="gap: 36px">
+<div class="shead">
 <span class="kicker">Use cases</span>
 <h2 class="h2">Put AI agents to work <span class="em">on your AWS.</span></h2>
 </div>
-<div role="tablist" aria-label="Use cases" style="display: flex; flex-wrap: wrap; gap: 10px">
+<div role="tablist" aria-label="Use cases" class="tabrail">
 <button type="button" role="tab" class="tabbtn" data-tab="incidents">Incident noise</button>
 <button type="button" role="tab" class="tabbtn" data-tab="rca">Root cause</button>
 <button type="button" role="tab" class="tabbtn" data-tab="security">Security posture</button>
 <button type="button" role="tab" class="tabbtn" data-tab="cost">Cost waste</button>
 <button type="button" role="tab" class="tabbtn" data-tab="uptime">Uptime</button>
 </div>
-<div class="card g2" style="padding: 36px; gap: 40px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="card pad-l uc-panel" role="tabpanel">
+<div class="stack uc-copy" style="gap: 20px">
 <span class="mono" style="font-size: 13px; color: var(--pc)"><span data-p="agent"></span></span>
-<h3 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15"><span data-p="title"></span></h3>
-<p style="margin: 0; color: var(--muted); font-size: 17px"><span data-p="desc"></span></p>
-<div style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--border); padding-top: 20px">
-<div id="uc-benefits" style="display: flex; flex-direction: column; gap: 12px"></div>
+<h3 class="uc-title"><span data-p="title"></span></h3>
+<p class="body" style="font-size: 17px"><span data-p="desc"></span></p>
+<div id="uc-benefits" class="uc-benefits"></div>
 </div>
-</div>
-<div id="uc-mock" style="border-radius: 18px; border: 1px solid var(--border2); background: var(--bg); overflow: hidden">
-<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border)">
+<div id="uc-mock" class="mock">
+<div class="mock-bar">
 <span class="mono" style="font-size: 12px; color: var(--dim)">app.meyi.ai / <span data-p="path"></span></span>
-<span class="mono" style="font-size: 12px; color: #34d399; display: flex; align-items: center; gap: 8px"><span class="live"></span>live</span>
+<span class="mono" style="font-size: 12px; color: var(--ok); display: flex; align-items: center; gap: 8px"><span class="live"></span>live</span>
 </div>
-<div style="padding: 22px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap"><span class="mono" style="font-size: 11px; color: var(--dim)"><span data-p="mockLabel"></span></span><span class="mono" style="font-size: 11px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border2); color: var(--pc)"><span data-p="mockTag"></span></span></div>
-<span style="font-size: 19px; font-weight: 700"><span data-p="mockTitle"></span></span>
+<div class="mock-body">
+<div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap"><span class="mono" style="font-size: 11px; color: var(--dim)"><span data-p="mockLabel"></span></span><span class="pill" style="color: var(--pc); border-color: var(--pc)"><span data-p="mockTag"></span></span></div>
+<span style="font-size: 20px; font-weight: 700; color: var(--head)"><span data-p="mockTitle"></span></span>
 <span style="font-size: 14px; color: var(--muted)"><span data-p="mockBody"></span></span>
-<div style="border-radius: 12px; padding: 14px; background: var(--card2); border: 1px solid var(--border)">
-<div class="mono" style="font-size: 11px; color: #ff8c5a; margin-bottom: 4px">SUGGESTED ACTION</div>
+<div class="fix">
+<div class="fix-label">SUGGESTED ACTION</div>
 <div style="font-size: 14px; font-weight: 600"><span data-p="mockFix"></span></div>
 </div>
 <span class="mono" style="font-size: 11px; color: var(--dim)">Illustrative · &lt;ACCOUNT_ID&gt; · &lt;REGION&gt;</span>
