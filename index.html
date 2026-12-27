@@ -176,6 +176,83 @@ a{color:var(--blue);text-underline-offset:3px}a:hover{color:var(--accent2)}
 .progress i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#3f72ff,#b48cff,#ff6b35)}
 
 /* ---------- Nav ---------- */
+/* Book a demo: nav button */
+.nav-book{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 6px;border-radius:999px;color:var(--text);text-decoration:none;font-weight:600;font-size:14px;background:var(--surface);border:1px solid var(--line2);transition:border-color .25s,transform .25s,box-shadow .25s}
+.nav-book:hover{color:var(--text);border-color:rgba(255,107,53,.6);transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,107,53,.18)}
+.nb-ico{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#3f72ff,#7b5cff)}
+.nav-book:hover .nb-ico{animation:nbring .6s ease}
+@keyframes nbring{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
+@media (max-width:1180px){.nav-book{display:none}}
+@media (max-height:760px) and (min-width:641px){.book-lead{display:none}}
+
+/* Book a demo: dialog */
+html.book-open{overflow:hidden}
+.book{padding:0;border:0;background:transparent;color:var(--text);width:min(1120px,calc(100vw - 48px));height:min(780px,calc(100dvh - 48px));max-width:none;max-height:none;margin:auto;overflow:visible}
+.book::backdrop{background:rgba(3,6,18,.62);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);animation:bkfade .35s ease both}
+.book[open] .book-shell{animation:bkin .55s cubic-bezier(.2,.8,.2,1) both}
+.book.closing::backdrop{animation:bkfade .25s ease reverse both}
+.book.closing .book-shell{animation:bkout .25s ease both}
+@keyframes bkfade{from{opacity:0}to{opacity:1}}
+@keyframes bkin{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bksheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes bkout{to{opacity:0;transform:translateY(16px) scale(.97)}}
+.book-shell{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);border-radius:28px;overflow:hidden;background:#ffffff;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 120px rgba(0,0,0,.55)}
+.book-info{position:relative;overflow:hidden;color:#fff;background:linear-gradient(150deg,#0a2463 0%,#163d8f 55%,#2a2f8f 100%)}
+.book-info .aurora{--aurora-o:.9}
+.book-info::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px;-webkit-mask:radial-gradient(80% 60% at 30% 20%,#000,transparent);mask:radial-gradient(80% 60% at 30% 20%,#000,transparent);pointer-events:none}
+.book-info-in{position:relative;z-index:1;height:100%;overflow:auto;scrollbar-width:none;padding:34px 32px 28px;display:flex;flex-direction:column;gap:14px}
+.book-info-in::-webkit-scrollbar{display:none}
+.book-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9db8ff;display:flex;align-items:center;gap:10px}
+.book-kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,#3f72ff,#ff6b35)}
+.book-title{margin:0;outline:none;font-size:32px;line-height:1.08;letter-spacing:-.02em;font-weight:800;color:#fff}
+.book-title .em{background:linear-gradient(90deg,#9db8ff,#ff8c5a);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+.book-lead{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.78)}
+.book-agenda{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.book-agenda li{display:flex;gap:14px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:13px;line-height:1.45;color:rgba(255,255,255,.72)}
+.book[open] .book-agenda li{animation:bkitem .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.18s + var(--i) * .08s)}
+@keyframes bkitem{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.book-agenda b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+.bk-ico{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(63,114,255,.45),rgba(255,107,53,.35));color:#fff}
+.bk-ico svg{width:17px;height:17px}
+.book-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.book-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.book-cal{position:relative;display:flex;flex-direction:column;min-height:0;background:#ffffff;color:#141413}
+.book-cal-head{display:flex;align-items:center;gap:14px;padding:16px 18px 16px 24px;border-bottom:1px solid #e8ecf3}
+.book-cal-title{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#0a2463;margin-right:auto}
+.book-newtab{font-size:13px;font-weight:600;color:#163d8f;text-decoration:none;padding:8px 12px;border-radius:999px}
+.book-newtab:hover{background:#f1f4fa;color:#0a2463}
+.book-x{width:40px;height:40px;border-radius:50%;border:1px solid #e3e8f0;background:#fff;color:#141413;display:grid;place-items:center;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.book-x:hover{transform:rotate(90deg);background:#f5f7fa}
+.book-x:focus-visible,.book-newtab:focus-visible{outline:2px solid #ff6b35;outline-offset:2px}
+.book-frame{position:relative;flex:1;min-height:0}
+.book-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .5s}
+.book-frame.loaded iframe{opacity:1}
+.book-skel{position:absolute;inset:0;padding:32px 36px;display:flex;flex-direction:column;gap:14px;transition:opacity .4s}
+.book-frame.loaded .book-skel{opacity:0;pointer-events:none}
+.sk{display:block;border-radius:10px;background:linear-gradient(90deg,#eef2f8 25%,#f8fafd 50%,#eef2f8 75%);background-size:200% 100%;animation:skshim 1.3s linear infinite}
+.sk-line{height:16px}
+.sk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:14px;max-width:520px}
+.sk-grid .sk{aspect-ratio:1;border-radius:50%}
+.sk-slots{display:flex;gap:10px;margin-top:10px}.sk-slots .sk{height:42px;flex:1;max-width:160px;border-radius:12px}
+.book-slow{margin:auto 0 0;font-size:14px;color:#4f5a6e}
+.book-slow[hidden]{display:none}
+.book-slow a{color:#163d8f;font-weight:600}
+@keyframes skshim{to{background-position:-200% 0}}
+.book-done{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:32px;background:radial-gradient(60% 50% at 50% 40%,rgba(63,114,255,.08),transparent),#ffffff;animation:bkfade .4s ease both}
+.book-done[hidden]{display:none}
+.book-done-title{margin:6px 0 0;font-size:30px;font-weight:800;color:#0a2463;outline:none}
+.book-done p{margin:0;max-width:380px;color:#4f5a6e;line-height:1.6}
+.book-done .btn-p{margin-top:8px}
+.done-check{width:96px;height:96px}
+.done-check circle{fill:none;stroke:#22c55e;stroke-width:4;stroke-dasharray:202;stroke-dashoffset:202;animation:draw .7s cubic-bezier(.65,0,.35,1) .1s forwards}
+.done-check path{fill:none;stroke:#22c55e;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44;animation:draw .45s cubic-bezier(.65,0,.35,1) .7s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done-burst{position:relative;width:0;height:0}
+.done-burst i{position:absolute;left:-4px;top:44px;width:8px;height:8px;border-radius:2px;opacity:0;background:var(--c,#ff6b35);animation:burst .9s cubic-bezier(.2,.8,.2,1) .75s forwards}
+.done-burst i:nth-child(3n){--c:#3f72ff}.done-burst i:nth-child(3n+1){--c:#22c55e}
+.done-burst i:nth-child(1){--n:0}.done-burst i:nth-child(2){--n:1}.done-burst i:nth-child(3){--n:2}.done-burst i:nth-child(4){--n:3}.done-burst i:nth-child(5){--n:4}.done-burst i:nth-child(6){--n:5}.done-burst i:nth-child(7){--n:6}.done-burst i:nth-child(8){--n:7}.done-burst i:nth-child(9){--n:8}.done-burst i:nth-child(10){--n:9}.done-burst i:nth-child(11){--n:10}.done-burst i:nth-child(12){--n:11}
+@keyframes burst{0%{opacity:1;transform:rotate(calc(var(--n) * 30deg)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(calc(var(--n) * 30deg)) translateY(-92px) scale(.6)}}
+
 /* Back to top */
 .to-top{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:55;width:60px;height:60px;padding:0;border:0;border-radius:50%;cursor:pointer;color:var(--text);background:var(--nav-bg);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 1px var(--line2),0 14px 40px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(24px) scale(.7) rotate(-90deg);transition:opacity .35s,transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,visibility 0s .55s}
 .to-top.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
@@ -507,6 +584,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .pnav.open .nl{padding:14px 16px;border-radius:12px}
 }
 @media (max-width:640px){
+  .book{width:100vw;height:100dvh;margin:0;max-height:none}
+  .book-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);border-radius:0}
+  .book[open] .book-shell{animation-name:bksheet}
+  .book-info-in{padding:18px 20px 16px;gap:8px}
+  .book-title{font-size:22px}.book-lead,.book-agenda{display:none}.book-kicker{font-size:11px}
+  .book-chips{margin-top:2px;padding-top:0}.book-chip{padding:5px 10px;font-size:11px}
+  .book-cal-head{padding:10px 12px 10px 18px}.book-newtab{font-size:12px;padding:6px 8px}
+  .book-skel{padding:20px}
   .to-top{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px}.tt-core{inset:8px}.tt-tip{display:none}
   .vid-ring{width:64px;height:64px}.vid-play::before{width:64px;height:64px;margin:-48px 0 0 -32px}.vid-cta{font-size:14px}
   .media-switch{flex-wrap:nowrap}.media-switch button{padding:0 14px;font-size:13px;white-space:nowrap}
@@ -539,6 +624,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 /* Reduced motion: no ambient or decorative animation */
 @media (prefers-reduced-motion: reduce){
+  .book::backdrop,.book .book-shell,.book-agenda li,.sk,.done-check *,.done-burst i,.nb-ico{animation:none !important}.done-check *{stroke-dashoffset:0}
   .to-top,.to-top.show{transition:opacity .2s,visibility 0s;transform:none}.to-top:hover .tt-core svg,.to-top.launch .tt-core svg,.to-top.done::after{animation:none !important}
   .vid-play::before,.media-panel.swap{animation:none !important}
   .badges.anim img{opacity:1!important;transform:none!important;animation:none!important}
@@ -569,10 +655,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <a class="nl" href="#roi">ROI</a>
 <a class="nl" href="#pricing">Pricing</a>
 <a class="nl" href="#security">Security</a>
+<a class="nl show-m" href="https://www.meyicloud.com/contact/book-appointment" data-book>Book a demo</a>
 <a class="nl show-m" href="https://app.meyi.ai">Sign in</a>
 </nav>
 <div class="nav-cta">
 <a class="nl hide-m" href="https://app.meyi.ai">Sign in</a>
+<a class="nav-book" href="https://www.meyicloud.com/contact/book-appointment" data-book><span class="nb-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 2v4M16 2v4"></path></svg></span>Book a demo</a>
 <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch to light theme">
 <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
 <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
@@ -597,7 +685,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <p class="lead">Meyi Connect is an agentic AI platform for AWS operations. It cuts alarm noise, investigates the root cause, scans your security posture and finds cost savings, then puts every finding in one incident queue for your team. Read-only access through one CloudFormation stack.</p>
 <div class="cta-row">
 <a class="btn-p" href="https://aws.amazon.com/marketplace/pp/prodview-aeiquapqapwx2" target="_blank" rel="noopener">Start Free <span aria-hidden="true">→</span></a>
-<a class="btn-g" href="https://www.meyicloud.com/contact-aws-consultation">Book a demo</a>
+<a class="btn-g" href="https://www.meyicloud.com/contact/book-appointment" data-book><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 8px"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 2v4M16 2v4"></path></svg>Book a demo</a>
 </div>
 <a class="tour-link" href="#demo" data-play-tour><span class="tour-ico" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"></path></svg></span>Watch the 1-minute product tour</a>
 <div class="trust-row mono">
@@ -1088,7 +1176,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <div class="shead center">
 <span class="kicker">Pricing</span>
 <h2 class="h2">Priced to pay back. <span class="em">Start free.</span></h2>
-<p class="lead" style="max-width: 760px">Pick a plan by your monthly AWS spend and number of accounts. Start on Free through <a href="https://aws.amazon.com/marketplace/pp/prodview-aeiquapqapwx2" target="_blank" rel="noopener">AWS Marketplace</a> and upgrade to Basic or Pro when you need more. Larger AWS estate? <a href="https://www.meyicloud.com/contact/book-appointment">Talk to us</a>.</p>
+<p class="lead" style="max-width: 760px">Pick a plan by your monthly AWS spend and number of accounts. Start on Free through <a href="https://aws.amazon.com/marketplace/pp/prodview-aeiquapqapwx2" target="_blank" rel="noopener">AWS Marketplace</a> and upgrade to Basic or Pro when you need more. Larger AWS estate? <a href="https://www.meyicloud.com/contact/book-appointment" data-book>Talk to us</a>.</p>
 </div>
 <div class="plans">
 <div class="card plan">
@@ -1142,7 +1230,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <li>WhatsApp alerts</li>
 <li>Dedicated support from Meyi Cloud</li>
 </ul>
-<a class="btn-g" href="https://www.meyicloud.com/contact/book-appointment">Talk to us</a>
+<a class="btn-g" href="https://www.meyicloud.com/contact/book-appointment" data-book>Talk to us</a>
 </div>
 </div>
 <p class="note" style="text-align: center; margin-top: -24px">Start through <a href="https://aws.amazon.com/marketplace/pp/prodview-aeiquapqapwx2" target="_blank" rel="noopener">AWS Marketplace</a>. INR prices exclude GST. Plan limits may change; the app always shows your current limits.</p>
@@ -1183,7 +1271,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <div class="shead faq-head">
 <span class="kicker">FAQ</span>
 <h2 class="h2">Questions engineering leaders ask.</h2>
-<p class="lead">Want help building the business case? <a href="https://www.meyicloud.com/contact/book-appointment">Talk to a Cloud Expert</a>.</p>
+<p class="lead">Want help building the business case? <a href="https://www.meyicloud.com/contact/book-appointment" data-book>Talk to a Cloud Expert</a>.</p>
 </div>
 <div class="faq">
 <details open><summary>How do I get started?<span class="pl" aria-hidden="true">+</span></summary><p>Subscribe to Meyi Connect on <a href="https://aws.amazon.com/marketplace/pp/prodview-aeiquapqapwx2" target="_blank" rel="noopener">AWS Marketplace</a> and you start on the Free plan ($0, AWS spend up to $300/month, 1 account). When you need more, upgrade to Basic ($29 or ₹2,500 + GST per month, up to $5,000/month spend and 5 accounts) or Pro ($99 or ₹8,000 + GST per month, up to $10,000/month spend and 20 accounts).</p></details>
@@ -1211,7 +1299,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <p class="lead" style="max-width: 600px">Start free. Read-only access, one CloudFormation stack, nothing to install on your servers.</p>
 <div class="cta-row">
 <a class="btn-p" href="https://aws.amazon.com/marketplace/pp/prodview-aeiquapqapwx2" target="_blank" rel="noopener">Start Free <span aria-hidden="true">→</span></a>
-<a class="btn-g" href="https://www.meyicloud.com/contact/book-appointment">Talk to a Cloud Expert</a>
+<a class="btn-g" href="https://www.meyicloud.com/contact/book-appointment" data-book>Talk to a Cloud Expert</a>
 </div>
 </div>
 </div>
@@ -1233,7 +1321,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 </div>
 <nav aria-label="Platform" class="foot-nav"><span class="label">Platform</span><a class="nl" href="#platform">How it works</a><a class="nl" href="#agents">Agents</a><a class="nl" href="#usecases">Use cases</a><a class="nl" href="#roi">ROI calculator</a></nav>
 <nav aria-label="Product" class="foot-nav"><span class="label">Product</span><a class="nl" href="#pricing">Pricing</a><a class="nl" href="#security">Security</a><a class="nl" href="#faq">FAQ</a><a class="nl" href="https://app.meyi.ai">Sign in</a></nav>
-<nav aria-label="Company" class="foot-nav"><span class="label">Company</span><a class="nl" href="https://www.meyicloud.com">Meyi Cloud</a><a class="nl" href="https://www.meyicloud.com/contact/book-appointment">Contact</a><a class="nl" href="https://www.meyicloud.com/privacy-policy">Privacy</a><a class="nl" href="https://www.meyicloud.com/terms">Terms</a></nav>
+<nav aria-label="Company" class="foot-nav"><span class="label">Company</span><a class="nl" href="https://www.meyicloud.com">Meyi Cloud</a><a class="nl" href="https://www.meyicloud.com/contact/book-appointment" data-book>Contact</a><a class="nl" href="https://www.meyicloud.com/privacy-policy">Privacy</a><a class="nl" href="https://www.meyicloud.com/terms">Terms</a></nav>
 </div>
 <div class="foot-badges">
 <img src="assets/meyicloud-logo.png" alt="Meyi Cloud" style="height: 48px; width: auto">
@@ -1242,6 +1330,63 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <p class="mono" style="margin: 0; font-size: 12px; color: var(--dim)">© 2026 Meyi Cloud Solutions Private Limited. Amazon Web Services, AWS and AWS Marketplace are trademarks of Amazon.com, Inc. or its affiliates. ROI figures on this page are visitor estimates; customer results vary.</p>
 </div>
 </footer>
+
+<!-- 15 BOOK A DEMO: dialog with the Meyi Cloud HubSpot scheduler. Every [data-book] link opens it; without JavaScript those links go to the booking page. -->
+<dialog class="book" id="book" aria-labelledby="book-title" data-book-dialog>
+<div class="book-shell">
+
+<aside class="book-info">
+<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
+<div class="book-info-in">
+<span class="book-kicker mono">Book a demo</span>
+<h2 id="book-title" class="book-title" tabindex="-1">See Meyi Connect on <span class="em">your AWS.</span></h2>
+<p class="book-lead">A Meyi Cloud engineer walks you through the platform and answers your questions. Pick a time and the calendar invite goes out automatically.</p>
+<ul class="book-agenda" aria-label="What we cover">
+<li style="--i: 0"><span class="bk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></span><span><b>Alarm noise to one queue</b>How alerts are grouped into incidents your team can act on.</span></li>
+<li style="--i: 1"><span class="bk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></span><span><b>The RCA Agent at work</b>From an incident to a likely root cause and a fix.</span></li>
+<li style="--i: 2"><span class="bk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span><span><b>Security and cost findings</b>Posture scans and savings in the same queue.</span></li>
+<li style="--i: 3"><span class="bk-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 2v4M16 2v4"></path></svg></span><span><b>Plans and setup</b>Pricing, AWS Marketplace and the read-only onboarding stack.</span></li>
+</ul>
+<div class="book-chips">
+<span class="book-chip"><i class="live"></i>Free</span>
+<span class="book-chip">Online call</span>
+<span class="book-chip">Invite sent automatically</span>
+</div>
+</div>
+</aside>
+
+<div class="book-cal">
+<div class="book-cal-head">
+<span class="book-cal-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 2v4M16 2v4"></path></svg>Pick a time</span>
+<a class="book-newtab" href="https://www.meyicloud.com/contact/book-appointment" target="_blank" rel="noopener">Open in a new tab <span aria-hidden="true">↗</span></a>
+<button type="button" class="book-x" data-book-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+<div class="book-frame">
+<div class="book-skel" aria-hidden="true">
+<div class="sk sk-line" style="width: 46%"></div>
+<div class="sk sk-line" style="width: 28%; height: 10px"></div>
+<div class="sk-grid">
+<span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span>
+<span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span>
+<span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span>
+<span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span>
+</div>
+<div class="sk-slots"><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+<p class="book-slow" hidden>Taking a while? <a href="https://www.meyicloud.com/contact/book-appointment" target="_blank" rel="noopener">Open the calendar in a new tab</a>.</p>
+</div>
+<iframe title="Book a time with Meyi Cloud (HubSpot Meetings)" data-src="https://meetings-na2.hubspot.com/raghunathan?embed=true" allow="clipboard-write"></iframe>
+<div class="book-done" hidden>
+<div class="done-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<svg class="done-check" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="32"></circle><path d="M22 37l9 9 19-20"></path></svg>
+<h3 class="book-done-title" tabindex="-1">You're booked.</h3>
+<p>Check your inbox for the calendar invite. We look forward to showing you Meyi Connect.</p>
+<button type="button" class="btn-p" data-book-close>Done</button>
+</div>
+</div>
+</div>
+
+</div>
+</dialog>
 
 <!-- Back to top: appears after the first screen; the ring fills as you read -->
 <button type="button" class="to-top" data-to-top aria-label="Back to top" tabindex="-1">
@@ -1437,6 +1582,50 @@ const setMenu = open => { pnav.classList.toggle('open', open); menuBtn.setAttrib
 menuBtn.addEventListener('click', () => setMenu(!pnav.classList.contains('open')));
 pnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && pnav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+/* Book a demo: every [data-book] link opens the scheduler dialog. Without <dialog> support, the link goes to the booking page. */
+(function book(){
+  const dlg = document.querySelector('[data-book-dialog]');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  const frame = dlg.querySelector('.book-frame'), iframe = frame.querySelector('iframe'), slow = dlg.querySelector('.book-slow');
+  const done = dlg.querySelector('.book-done'), reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let slowTimer = null, opener = null;
+  // The HubSpot scheduler loads on first open only, so the page itself stays light and sets no HubSpot cookies until then.
+  const load = () => {
+    if (iframe.src) return;
+    iframe.addEventListener('load', () => { frame.classList.add('loaded'); clearTimeout(slowTimer); }, { once: true });
+    iframe.src = iframe.dataset.src;
+    slowTimer = setTimeout(() => { slow.hidden = false; }, 9000);
+  };
+  const open = () => {
+    if (dlg.open) return;
+    load(); done.hidden = true; dlg.classList.remove('closing');
+    opener = document.activeElement;
+    document.documentElement.classList.add('book-open');
+    dlg.showModal();
+    dlg.querySelector('.book-title').focus(); // start at the heading, not on a link
+  };
+  const close = () => {
+    if (!dlg.open || dlg.classList.contains('closing')) return;
+    const finish = () => { dlg.classList.remove('closing'); dlg.close(); };
+    if (reduced.matches) return finish();
+    dlg.classList.add('closing'); setTimeout(finish, 240);
+  };
+  dlg.addEventListener('close', () => { document.documentElement.classList.remove('book-open'); if (opener && opener.focus) opener.focus(); });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); close(); }); // Esc: animate out too
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); }); // click on the backdrop
+  dlg.querySelectorAll('[data-book-close]').forEach(b => b.addEventListener('click', close));
+  document.querySelectorAll('[data-book]').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return; // let "open in new tab" work
+    e.preventDefault(); a.focus(); open();
+  }));
+  // HubSpot tells the page when a meeting is booked; show the confirmation. Only the flag is read, not the visitor's details.
+  addEventListener('message', e => {
+    let host = ''; try { host = new URL(e.origin).hostname; } catch (_) { return; }
+    if (!/(^|\.)hubspot\.com$/.test(host) || !e.data || !e.data.meetingBookSucceeded) return;
+    done.hidden = false; done.querySelector('.book-done-title').focus();
+  });
+})();
 
 /* Demo section: switch between the product tour video and the interactive walkthrough. */
 (function media(){

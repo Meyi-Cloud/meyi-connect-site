@@ -88,6 +88,50 @@ menuBtn.addEventListener('click', () => setMenu(!pnav.classList.contains('open')
 pnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && pnav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
 
+/* Book a demo: every [data-book] link opens the scheduler dialog. Without <dialog> support, the link goes to the booking page. */
+(function book(){
+  const dlg = document.querySelector('[data-book-dialog]');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  const frame = dlg.querySelector('.book-frame'), iframe = frame.querySelector('iframe'), slow = dlg.querySelector('.book-slow');
+  const done = dlg.querySelector('.book-done'), reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let slowTimer = null, opener = null;
+  // The HubSpot scheduler loads on first open only, so the page itself stays light and sets no HubSpot cookies until then.
+  const load = () => {
+    if (iframe.src) return;
+    iframe.addEventListener('load', () => { frame.classList.add('loaded'); clearTimeout(slowTimer); }, { once: true });
+    iframe.src = iframe.dataset.src;
+    slowTimer = setTimeout(() => { slow.hidden = false; }, 9000);
+  };
+  const open = () => {
+    if (dlg.open) return;
+    load(); done.hidden = true; dlg.classList.remove('closing');
+    opener = document.activeElement;
+    document.documentElement.classList.add('book-open');
+    dlg.showModal();
+    dlg.querySelector('.book-title').focus(); // start at the heading, not on a link
+  };
+  const close = () => {
+    if (!dlg.open || dlg.classList.contains('closing')) return;
+    const finish = () => { dlg.classList.remove('closing'); dlg.close(); };
+    if (reduced.matches) return finish();
+    dlg.classList.add('closing'); setTimeout(finish, 240);
+  };
+  dlg.addEventListener('close', () => { document.documentElement.classList.remove('book-open'); if (opener && opener.focus) opener.focus(); });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); close(); }); // Esc: animate out too
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); }); // click on the backdrop
+  dlg.querySelectorAll('[data-book-close]').forEach(b => b.addEventListener('click', close));
+  document.querySelectorAll('[data-book]').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return; // let "open in new tab" work
+    e.preventDefault(); a.focus(); open();
+  }));
+  // HubSpot tells the page when a meeting is booked; show the confirmation. Only the flag is read, not the visitor's details.
+  addEventListener('message', e => {
+    let host = ''; try { host = new URL(e.origin).hostname; } catch (_) { return; }
+    if (!/(^|\.)hubspot\.com$/.test(host) || !e.data || !e.data.meetingBookSucceeded) return;
+    done.hidden = false; done.querySelector('.book-done-title').focus();
+  });
+})();
+
 /* Demo section: switch between the product tour video and the interactive walkthrough. */
 (function media(){
   const tabs = [...document.querySelectorAll('[data-media]')]; if (!tabs.length) return;
