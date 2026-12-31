@@ -1,0 +1,9 @@
+# Unix line endings for everything text, so shell scripts run in WSL, Linux CI and macOS
+# even when the repo is checked out or edited on Windows.
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary
+*.woff2 binary

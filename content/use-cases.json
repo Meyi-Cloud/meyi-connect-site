@@ -1,0 +1,92 @@
+{
+  "incidents": {
+    "label": "Incident noise",
+    "agent": "alert-pipeline",
+    "color": "#6f97ff",
+    "path": "incidents",
+    "title": "Turn alarm storms into a short list of incidents.",
+    "desc": "Meyi Connect deduplicates repeat alarms, suppresses duplicates of an open incident and holds back flapping alerts. On-call works from one prioritized queue with SLAs, not a wall of alerts.",
+    "benefits": [
+      "Fewer alarms reaching engineers",
+      "P1–P4 priority, owners and SLA tracking",
+      "AI-written runbooks for the next responder"
+    ],
+    "mockLabel": "INCIDENT · new",
+    "mockTag": "P1 · OPERATIONS",
+    "mockTitle": "Checkout API latency above SLO in prod",
+    "mockBody": "12 repeat alarms from ALB, ECS and RDS folded into 1 open incident.",
+    "mockFix": "Run the RCA Agent and follow the checkout-api runbook."
+  },
+  "rca": {
+    "label": "Root cause",
+    "agent": "rca-agent",
+    "color": "#a48bff",
+    "path": "rca",
+    "title": "Find the likely root cause in minutes, not hours.",
+    "desc": "The RCA Agent queries CloudWatch Logs, reads your CloudWatch agent configuration and follows the resource topology it discovered in your accounts, then writes a structured root cause analysis.",
+    "benefits": [
+      "Shorter time to resolve",
+      "Follows dependencies upstream",
+      "A suggested next fix to try"
+    ],
+    "mockLabel": "ROOT CAUSE · likely",
+    "mockTag": "CONFIDENCE · HIGH",
+    "mockTitle": "RDS orders: connections saturated after deploy",
+    "mockBody": "New query on orders.customer_id lacks an index; CPU and connections rose at 14:05.",
+    "mockFix": "Add the index on orders.customer_id; review max_connections."
+  },
+  "security": {
+    "label": "Security posture",
+    "agent": "posture-scan",
+    "color": "#34d399",
+    "path": "security",
+    "title": "Know where you stand against 44 compliance frameworks.",
+    "desc": "Scheduled posture scans check your accounts against CIS, AWS Foundational Security Best Practices, SOC 2, PCI DSS, HIPAA, ISO 27001, NIST and more. GuardDuty, Security Hub, root logins and IAM changes arrive as security incidents.",
+    "benefits": [
+      "Scheduled, not quarterly",
+      "Findings ranked by severity",
+      "Owned as incidents, not lost in a queue"
+    ],
+    "mockLabel": "FINDING · open",
+    "mockTag": "CRITICAL",
+    "mockTitle": "sg-web allows SSH (port 22) from 0.0.0.0/0",
+    "mockBody": "Attached to 3 instances in a production account. Fails CIS and FSBP controls.",
+    "mockFix": "Restrict port 22 to your bastion or VPN range."
+  },
+  "cost": {
+    "label": "Cost waste",
+    "agent": "cost-agent",
+    "color": "#ff8c5a",
+    "path": "cost",
+    "title": "A FinOps report that reads your usage, not just your bill.",
+    "desc": "The Cost Analysis Agent runs service-by-service analysers over hourly, resource-level CUR 2.0 data and writes a FinOps report with savings opportunities. EC2 rightsizing uses CPU history and Savings Plans rates. Findings become cost incidents.",
+    "benefits": [
+      "Savings your team can verify",
+      "Daily, weekly or monthly reports",
+      "Download as Markdown or HTML"
+    ],
+    "mockLabel": "RECOMMENDATION",
+    "mockTag": "RIGHTSIZE",
+    "mockTitle": "EC2 api-worker fleet is oversized",
+    "mockBody": "CPU stayed under 15% for 30 days across 6 instances. Sample data.",
+    "mockFix": "Move to a smaller instance type and cover the rest with a Compute Savings Plan."
+  },
+  "uptime": {
+    "label": "Uptime",
+    "agent": "uptime-monitor",
+    "color": "#f5c451",
+    "path": "uptime",
+    "title": "Know your site is down before your customers do.",
+    "desc": "Uptime monitors check HTTP(S), TCP, DNS, ping, WebSocket, keyword and JSON responses on your schedule. A failed check opens an incident, and you can let the RCA Agent investigate it.",
+    "benefits": [
+      "Checks as often as every 20 seconds",
+      "Alerts by email, Slack, Teams or WhatsApp",
+      "Optional root cause analysis"
+    ],
+    "mockLabel": "MONITOR · down",
+    "mockTag": "P2 · UPTIME",
+    "mockTitle": "api.example.com/health returned 503",
+    "mockBody": "3 consecutive failed checks from the HTTPS monitor. Sample data.",
+    "mockFix": "Check the target group health of the api ALB."
+  }
+}
